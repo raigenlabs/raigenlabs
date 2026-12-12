@@ -13,6 +13,7 @@ import datetime
 import json
 import os
 import re
+import xml.etree.ElementTree as ET
 from html import escape
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -150,6 +151,7 @@ def svg(w, h, body, fonts, label, extra_css="", left=0, right=0, bottom=BOTTOM):
 
 
 def write(name, content):
+    ET.fromstring(content)
     os.makedirs(OUT, exist_ok=True)
     path = os.path.join(OUT, name)
     with open(path, "w", encoding="utf-8") as f:
@@ -293,7 +295,7 @@ def activity(data, theme_name):
         side.append(
             f'<g class="r" {d(2.6 + i * 0.15)}>'
             f'<text x="650" y="{y}" font-family="{SERIF}" font-weight="600" font-size="40" fill="{t["ink"]}">{big}</text>'
-            f'<text x="650" y="{y + 24}" font-family="{SANS}" font-weight="400" font-size="13" fill="{t["muted"]}">{small}</text></g>'
+            f'<text x="650" y="{y + 24}" font-family="{SANS}" font-weight="400" font-size="13" fill="{t["muted"]}">{escape(small)}</text></g>'
         )
         if i < 2:
             side.append(f'<rect class="f" {d(2.6)} x="650" y="{y + 44}" width="190" height="1" fill="{t["rule"]}"/>')
