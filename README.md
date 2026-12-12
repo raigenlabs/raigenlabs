@@ -15,9 +15,11 @@
 </div>
 
 <div align="center">
-<a href="https://raigen.runs-on.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/link-portfolio-dark.svg?v=1" /><img src="./cards/link-portfolio-light.svg?v=1" alt="Portfolio: raigen.runs-on.dev" /></picture></a><a href="https://x.com/raigenlabs"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/link-x-dark.svg?v=1" /><img src="./cards/link-x-light.svg?v=1" alt="X: @raigenlabs" /></picture></a><a href="https://instagram.com/buildwithraghav1"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/link-instagram-dark.svg?v=1" /><img src="./cards/link-instagram-light.svg?v=1" alt="Instagram: @buildwithraghav1" /></picture></a>
+<a href="https://raigen.runs-on.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/link-portfolio-dark.svg?v=2" /><img src="./cards/link-portfolio-light.svg?v=2" width="480" alt="Portfolio: raigen.runs-on.dev" /></picture></a><br>
+<a href="https://x.com/raigenlabs"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/link-x-dark.svg?v=2" /><img src="./cards/link-x-light.svg?v=2" width="480" alt="X: @raigenlabs" /></picture></a><br>
+<a href="https://instagram.com/buildwithraghav1"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/link-instagram-dark.svg?v=2" /><img src="./cards/link-instagram-light.svg?v=2" width="480" alt="Instagram: @buildwithraghav1" /></picture></a>
 </div>
 
-<p align="center">
-  <img src="https://project-images-pi.vercel.app/videos/ascii-horse.gif" width="160" alt="ASCII Horse" />
-</p>
+<div align="center">
+  <img src="https://project-images-pi.vercel.app/videos/ascii-wave.gif" width="100%" alt="ASCII Wave" />
+</div>

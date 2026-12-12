@@ -448,33 +448,50 @@ def section_title(text, italic, theme_name):
 
 # ---- 5 · Bottom Link UI Pills -----------------------------------------------
 LINKS = [
-    ("portfolio", "Portfolio", "raigen.runs-on.dev", "tech"),
-    ("x", "X", "@raigenlabs", "ink"),
-    ("instagram", "Instagram", "@buildwithraghav1", "studio"),
+    ("portfolio", "Portfolio", "raigen.runs-on.dev"),
+    ("x", "X", "@raigenlabs"),
+    ("instagram", "Instagram", "@buildwithraghav1"),
 ]
 
+PLATFORM_ICONS = {
+    "portfolio": (
+        '<circle cx="8" cy="8" r="6.2" fill="none" stroke="{col}" stroke-width="1.4"/>'
+        '<ellipse cx="8" cy="8" rx="2.8" ry="6.2" fill="none" stroke="{col}" stroke-width="1.2"/>'
+        '<line x1="1.8" y1="8" x2="14.2" y2="8" stroke="{col}" stroke-width="1.2"/>'
+    ),
+    "x": (
+        '<path d="M2.6 2.2h2.2l3.6 4.9 4.2-4.9h1.3L9.1 7.8l5.1 6.9h-2.2L8.1 9.4l-4.6 5.3H2.2l5.2-6L2.6 2.2z" '
+        'fill="{col}"/>'
+    ),
+    "instagram": (
+        '<rect x="2" y="2" width="12" height="12" rx="3.4" fill="none" stroke="{col}" stroke-width="1.4"/>'
+        '<circle cx="8" cy="8" r="2.8" fill="none" stroke="{col}" stroke-width="1.4"/>'
+        '<circle cx="11.6" cy="4.4" r="0.8" fill="{col}"/>'
+    ),
+}
 
-def link_pill(slug, label, handle, accent_key, idx, theme_name):
+
+def link_pill(slug, label, handle, idx, theme_name, total=3):
     t = THEMES[theme_name]
-    accent = t[accent_key]
-    pad_x = 18
-    h = 44
-    # Approximate clean pill width from label + handle length
-    label_w = max(14.0, len(label) * 8.8)
-    handle_w = len(handle) * 7.0
-    w = round(pad_x + 13 + label_w + 18 + handle_w + 26 + pad_x)
+    w, h = 480, 46
     delay = 3.6 + idx * 0.08
-    border_col = t["frame"] if theme_name == "dark" else "#d8d8d2"
-    sep_x = pad_x + 13 + label_w + 9
-    handle_x = sep_x + 10
+    border_col = t["frame"]
+    icon_svg = PLATFORM_ICONS[slug].format(col=t["ink_soft"])
+    ext_icon = (
+        f'<path d="M9.5 2.5h4v4M13.5 2.5l-5.8 5.8M11.5 8.5v3.5a1.5 1.5 0 0 1-1.5 1.5h-6A1.5 1.5 0 0 1 2.5 12V6'
+        f'A1.5 1.5 0 0 1 4 4.5h3.5" fill="none" stroke="{t["tech"]}" stroke-width="1.4" '
+        f'stroke-linecap="round" stroke-linejoin="round"/>'
+    )
+    bottom_pad = 16 if idx == total - 1 else 8
     body = f"""
 <g class="r" {d(delay)}>
-  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="22" fill="{t['bg']}" stroke="{border_col}" stroke-width="1"/>
-  <circle cx="{pad_x + 3}" cy="{h / 2}" r="3.5" fill="{accent}"/>
-  <text x="{pad_x + 13}" y="{h / 2 + 4.5}" font-family="{SERIF}" font-weight="600" font-size="14.5" fill="{t['ink']}">{escape(label)}</text>
-  <line x1="{sep_x:.1f}" y1="14" x2="{sep_x:.1f}" y2="{h - 14}" stroke="{t['rule']}" stroke-width="1"/>
-  <text x="{handle_x:.1f}" y="{h / 2 + 4}" font-family="{MONO}" font-size="11.5" fill="{t['muted']}">{escape(handle)}</text>
-  <text class="nu" x="{w - pad_x}" y="{h / 2 + 4.5}" text-anchor="end" font-family="{MONO}" font-size="12.5" fill="{t['tech']}">&#8599;</text>
+  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="23" fill="{t['bg']}" stroke="{border_col}" stroke-width="1"/>
+  <g transform="translate(20 15)">{icon_svg}</g>
+  <line x1="48" y1="14" x2="48" y2="{h - 14}" stroke="{t['rule']}" stroke-width="1"/>
+  <text x="60" y="28" font-family="{SERIF}" font-weight="600" font-size="14.5" fill="{t['ink']}">{escape(label)}</text>
+  <line x1="150" y1="14" x2="150" y2="{h - 14}" stroke="{t['rule']}" stroke-width="1"/>
+  <text x="164" y="27.5" font-family="{MONO}" font-size="12" fill="{t['muted']}">{escape(handle)}</text>
+  <g transform="translate(445 15)"><g class="nu">{ext_icon}</g></g>
 </g>
 """
     write(
@@ -485,9 +502,9 @@ def link_pill(slug, label, handle, accent_key, idx, theme_name):
             body,
             ["serif", "mono"],
             f"{label}: {handle} ({theme_name})",
-            left=5,
-            right=5,
-            bottom=8,
+            left=0,
+            right=0,
+            bottom=bottom_pad,
         ),
     )
 
@@ -535,7 +552,7 @@ if __name__ == "__main__":
         section_title("What I'm", "building & contributing", theme_name)
         for i, repo in enumerate(repos):
             repo_card(i, repo, theme_name)
-        for i, (slug, label, handle, accent_key) in enumerate(LINKS):
-            link_pill(slug, label, handle, accent_key, i, theme_name)
+        for i, (slug, label, handle) in enumerate(LINKS):
+            link_pill(slug, label, handle, i, theme_name, len(LINKS))
 
     update_readme_repos(repos)
