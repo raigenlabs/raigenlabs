@@ -197,16 +197,30 @@ def hero(theme_name):
         with open(PORTRAIT, encoding="utf-8") as pf:
             src = pf.read()
         rows = re.findall(r'<text xml:space="preserve"[^>]*\by="([\d.]+)"[^>]*>(.*?)</text>', src, re.S)
+        fs_match = re.search(r'<text xml:space="preserve"[^>]*font-size="([\d.]+)"', src)
+        p_fs = fs_match.group(1) if fs_match else "11.0"
+
+        def _adapt_color(m):
+            hex_c = m.group(1)
+            r, g, b = int(hex_c[0:2], 16), int(hex_c[2:4], 16), int(hex_c[4:6], 16)
+            if theme_name == "light":
+                # Deepen midtones and cap bright whites so colored ASCII stays high-contrast on #f3f3f1
+                r = int(((r / 255.0) ** 1.45) * 215)
+                g = int(((g / 255.0) ** 1.45) * 215)
+                b = int(((b / 255.0) ** 1.45) * 215)
+            return f'fill="#{r:02x}{g:02x}{b:02x}"'
+
         portrait = []
         for i, (y, txt) in enumerate(rows):
+            colored_txt = re.sub(r'fill="#([0-9a-fA-F]{6})"', _adapt_color, txt)
             portrait.append(
-                f'<text class="f" style="animation-delay:{0.20 + i * 0.015:.3f}s;animation-duration:.35s" '
-                f'xml:space="preserve" x="20" y="{y}" fill="{t["ink"]}" font-size="7.2" '
-                f'textLength="800" lengthAdjust="spacing">{txt}</text>'
+                f'<text class="f" style="animation-delay:{0.20 + i * 0.012:.3f}s;animation-duration:.35s" '
+                f'xml:space="preserve" x="20" y="{y}" fill="{t["ink"]}" font-weight="700" font-size="{p_fs}" '
+                f'textLength="800" lengthAdjust="spacing">{colored_txt}</text>'
             )
-        s = 0.41
+        s = 0.40
         portrait_svg = f"""
-<g transform="translate(520 46) scale({s}) translate(-20 -37)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+<g transform="translate(524 44) scale({s}) translate(-20 -37)" font-family="{MONO}">
   {''.join(portrait)}
 </g>
 """
