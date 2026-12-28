@@ -1,7 +1,7 @@
 {
   "user": "raigenlabs",
-  "fetched_at": "2026-12-27T22:17:15.185428+00:00",
-  "total_contributions": 298,
+  "fetched_at": "2026-12-28T16:41:41.432682+00:00",
+  "total_contributions": 299,
   "active_days": 55,
   "current_streak": {
     "length": 17,
@@ -69,10 +69,18 @@
     },
     {
       "month": "2026-12",
-      "total": 174
+      "total": 175
     }
   ],
   "repos": [
+    {
+      "name": "openQR",
+      "description": "Free, privacy-first, offline-first QR code generator & scanner. Customize with gradients, colors and logos; export PNG/SVG, share QR links, and scan via camera or images \u2014 all directly in your browser. No ads, sign-up, or watermarks.",
+      "language": "JavaScript",
+      "stars": 5,
+      "url": "https://github.com/raigenlabs/openQR",
+      "pushed_at": "2026-12-28T04:19:31Z"
+    },
     {
       "name": "critters",
       "description": "Animated pixel-art companions for React websites. One universal engine, endless characters, and a little more life in every page.",
@@ -80,14 +88,6 @@
       "stars": 0,
       "url": "https://github.com/raigenlabs/critters",
       "pushed_at": "2026-12-27T15:58:53Z"
-    },
-    {
-      "name": "openQR",
-      "description": "Free, privacy-first, offline-first QR code generator & scanner. Customize with gradients, colors and logos; export PNG/SVG, share QR links, and scan via camera or images \u2014 all directly in your browser. No ads, sign-up, or watermarks.",
-      "language": "JavaScript",
-      "stars": 5,
-      "url": "https://github.com/raigenlabs/openQR",
-      "pushed_at": "2026-12-27T03:53:15Z"
     },
     {
       "name": "campuson-serverpod",
@@ -1921,8 +1921,13 @@
     },
     {
       "date": "2026-12-27",
-      "count": 9,
-      "level": 3
+      "count": 10,
+      "level": 4
+    },
+    {
+      "date": "2026-12-28",
+      "count": 0,
+      "level": 0
     }
   ]
 }
